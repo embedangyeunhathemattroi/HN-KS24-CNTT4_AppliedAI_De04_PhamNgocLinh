@@ -103,9 +103,10 @@ public class AiService {
             JsonNode idNode = item.path("jobId");
             if (!idNode.isIntegralNumber() || !idNode.canConvertToLong()) continue;
             long id = idNode.longValue(); Job job = allowed.get(id);
-            if (job == null || !seenIds.add(id)) continue;
+            if (job == null || seenIds.contains(id)) continue;
             JsonNode scoreNode = item.path("score");
             if (!scoreNode.isNumber()) continue;
+            seenIds.add(id);
             int score = (int) Math.max(0, Math.min(100, Math.round(scoreNode.doubleValue())));
             String reason = item.path("reason").isTextual() ? item.path("reason").asText() : "";
             matches.add(new Match(id, job.getTitle(), job.getCompany(), score, reason));

@@ -14,7 +14,7 @@ Công cụ AI đã dùng (ví dụ ChatGPT, Gemini, Claude, Copilot): Codex
 | 2 | Kiểm tra tin CLOSED trong tìm kiếm | Chỉ ra truy vấn thiếu điều kiện trạng thái | Giữ, thêm `j.status = 'OPEN'` | `FeatureTest.skillAndOpenOnly` |
 | 3 | Kiểm tra nộp vào tin đã đóng | Chỉ ra service chưa kiểm tra status | Giữ, trả `JOB_CLOSED` trước khi lưu | `FeatureTest.closedJobRejectsApplication` |
 | 4 | Thêm xử lý trạng thái hồ sơ và thống kê | Sinh service, controller và validation | Giữ quy tắc chuyển trạng thái; kiểm tra tin tồn tại | `FeatureTest.invalidStatusIsValidationError`, `missingJobApplications`, `statsAlwaysHaveFourLevels` |
-| 5 | Thiết kế tích hợp LLM và kiểm tra đầu ra | Sinh prompt, HTTP client và hàm làm sạch JSON | Sửa nhánh phản hồi LLM sai cấu trúc để thử lại đúng một lần | Đọc lại luồng `AiService`; chạy `gradlew test bootJar` |
+| 5 | Thiết kế tích hợp LLM và kiểm tra đầu ra | Sinh prompt, HTTP client và hàm làm sạch JSON | Sửa nhánh phản hồi LLM sai cấu trúc để thử lại đúng một lần | Đọc lại luồng `AiService`; chạy Gradle offline `test bootJar` thành công |
 
 ## 2. Lỗi đã sửa (Mục 4.1)
 
