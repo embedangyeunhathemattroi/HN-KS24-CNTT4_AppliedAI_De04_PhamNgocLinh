@@ -56,6 +56,30 @@ class FeatureTest {
         mvc.perform(get("/api/jobs/stats"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.byLevel.length()").value(4))
-                .andExpect(jsonPath("$.byLevel[0].level").value("INTERN"));
+                .andExpect(jsonPath("$.byLevel[0].level").value("INTERN"))
+                .andExpect(jsonPath("$.byLevel[0].openJobs").value(1))
+                .andExpect(jsonPath("$.byLevel[0].applications").value(1))
+                .andExpect(jsonPath("$.byLevel[1].level").value("FRESHER"))
+                .andExpect(jsonPath("$.byLevel[1].openJobs").value(2))
+                .andExpect(jsonPath("$.byLevel[1].applications").value(2))
+                .andExpect(jsonPath("$.byLevel[3].openJobs").value(0));
+    }
+
+    @Test void applicationsAreSortedAndFiltered() throws Exception {
+        mvc.perform(get("/api/jobs/2/applications"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].status").value("REVIEWING"))
+                .andExpect(jsonPath("$[1].status").value("SUBMITTED"));
+        mvc.perform(get("/api/jobs/2/applications").param("status", "SUBMITTED"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].status").value("SUBMITTED"));
+    }
+
+    @Test void invalidTransitionIsConflict() throws Exception {
+        mvc.perform(patch("/api/applications/1/status").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"status\":\"HIRED\"}"))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.error").value("INVALID_TRANSITION"));
     }
 }
