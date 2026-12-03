@@ -3,7 +3,7 @@
 Họ tên:Phạm Ngọc Linh
 Mã sinh viên:PTIT_HN_082
 Lớp:HNK24CNTT4
-Repository:https://github.com/embedangyeunhathemattroi/HN-KS24-CNTT4_AppliedAI_De04
+Repository:https://github.com/embedangyeunhathemattroi/HN-KS24-CNTT4_AppliedAI_De04_PhamNgocLinh
 Công cụ AI đã dùng (ví dụ ChatGPT, Gemini, Claude, Copilot): Codex
 
 ## 1. Nhật ký dùng AI (Mục 4.4 – tối thiểu 5 dòng, mỗi dòng đủ 4 cột)
